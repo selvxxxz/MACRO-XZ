@@ -1,0 +1,104 @@
+-- =========================================================
+-- 😈 SELVAS HUB 👻 | Macro XZ Ultra Rápida
+-- =========================================================
+repeat task.wait() until game:GetService("ReplicatedStorage"):FindFirstChild("Util")
+
+-- Anti Camera Shake
+local ss = require(game:GetService("ReplicatedStorage").Util.CameraShaker.Main)
+local xx = function() return nil end
+ss.StartShake = xx; ss.ShakeOnce = xx; ss.ShakeSustain = xx; ss.CamerShakeInstance = xx; ss.Shake = xx; ss.Start = xx
+
+-- Servicios
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- Variables
+local XZConnection = nil
+local Rayfield = nil
+local Window = nil
+local UIHidden = false
+
+-- ====================== MACRO XZ ULTRA RÁPIDA ======================
+local function StartXZSpam()
+    if XZConnection then return end
+    XZConnection = RunService.Heartbeat:Connect(function()
+        VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.X, false, game)
+        VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.X, false, game)
+        VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Z, false, game)
+        VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Z, false, game)
+    end)
+end
+
+local function StopXZSpam()
+    if XZConnection then
+        XZConnection:Disconnect()
+        XZConnection = nil
+    end
+end
+
+-- ====================== UI RAYFIELD ======================
+Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+Window = Rayfield:CreateWindow({
+    Name = "😈 SELVAS HUB 👻 | XZ Macro",
+    LoadingTitle = "Cargando...",
+    ConfigurationSaving = { Enabled = false }
+})
+
+local Tab = Window:CreateTab("Macro XZ", 4483362458)
+
+Tab:CreateToggle({
+    Name = "⚡ XZ Spam ULTRA RÁPIDO (Mantén G)",
+    CurrentValue = false,
+    Callback = function(v)
+        if not v then StopXZSpam() end
+    end
+})
+
+Tab:CreateButton({
+    Name = "🔄 Recargar UI",
+    Callback = function()
+        Rayfield:Destroy()
+        -- Se puede volver a cargar si quieres
+    end
+})
+
+-- ====================== CONTROLES ======================
+
+-- Macro XZ (Mantener G)
+UserInputService.InputBegan:Connect(function(input, gp)
+    if gp then return end
+    if input.KeyCode == Enum.KeyCode.G then
+        StartXZSpam()
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.KeyCode == Enum.KeyCode.G then
+        StopXZSpam()
+    end
+end)
+
+-- Ocultar / Mostrar UI con tecla P
+UserInputService.InputBegan:Connect(function(input, gp)
+    if gp then return end
+    if input.KeyCode == Enum.KeyCode.P then
+        UIHidden = not UIHidden
+        if UIHidden then
+            Window:Hide()
+            Rayfield:Notify({Title = "UI", Content = "UI Oculta (Presiona P para mostrar)", Duration = 2})
+        else
+            Window:Show()
+        end
+    end
+end)
+
+Rayfield:Notify({
+    Title = "😈 SELVAS HUB 👻",
+    Content = "Macro XZ cargada\nMantén G para spamear\nPresiona P para ocultar UI",
+    Duration = 8
+})
+
+print("😈 SELVAS HUB 👻 | Solo Macro XZ + UI Toggle")
